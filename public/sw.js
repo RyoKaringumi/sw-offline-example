@@ -1,16 +1,15 @@
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 
 const PRECACHE_URLS = [
-  '/',           // 最初に見る可能性のあるページ
   '/offline',    // オフライン用
 ];
 
 // ---------- install ----------
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => {
+    caches.open(PAGE_CACHE).then((cache) => {
       return cache.addAll(PRECACHE_URLS);
     })
   );
